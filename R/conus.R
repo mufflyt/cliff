@@ -16,7 +16,7 @@
 #   Range   : exactly these 7 codes; must include the two non-contiguous states (02, 15).
 #   Source  : US Census FIPS; study scope = contiguous US (project CONUS policy).
 #   Consumers: scripts/urps_module_d_{differential_distance,differential_map,geographic_access,map}.R
-CONUS_EXCLUDE_FIPS <- c("02", "15", "72", "60", "66", "69", "78")
+CONUS_EXCLUDE_FIPS <- mufflyaccess::NON_CONTIGUOUS_FIPS  # SSOT; set-equal, used only via %in%/setequal (order-immaterial)
 stopifnot(
   is.character(CONUS_EXCLUDE_FIPS),
   length(CONUS_EXCLUDE_FIPS) == 7L,

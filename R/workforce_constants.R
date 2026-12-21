@@ -109,7 +109,7 @@ stopifnot(
 #             scripts/rebuild_ssot_from_nrmp.R, R/manuscript_consolidate_existing_results.R.
 #   NOT for : non-95% intervals (code/03_create_abstract_figure.R deliberately uses 1.645 for a 90% CI) or
 #             the general parametrized CI in R/calculate_retirement_cliff_statistics.R (z = qnorm from conf_level).
-WORKFORCE_CI_Z95 <- 1.96
+WORKFORCE_CI_Z95 <- mufflyaccess::CI_Z95  # SSOT (== 1.96)
 stopifnot(
   is.numeric(WORKFORCE_CI_Z95),
   length(WORKFORCE_CI_Z95) == 1L,
